@@ -161,3 +161,21 @@ function changeLang(lang, btn) {
   document.getElementById('t-nav').innerText = d.nav;
   document.getElementById('t-sub').innerText = d.sub;
   document.getElementById('t-desc').innerText = d.desc;
+document.getElementById('t-b1').innerText = d.b1;
+document.getElementById('t-b2').innerText = d.b2;
+document.getElementById('t-stitle').innerText = d.stitle;
+document.getElementById('t-ssub').innerText = d.ssub;
+document.getElementById('t-lt').innerText = d.lt;
+document.getElementById('t-lx').innerHTML = d.lx;
+document.getElementById('t-ht').innerText = d.ht;
+document.getElementById('t-hx').innerHTML = d.hx;
+document.getElementById('t-ct').innerText = d.ct;
+document.getElementById('t-ft').innerHTML = d.ft;
+const grid = document.getElementById('s-grid');
+grid.innerHTML = "";
+d.list.forEach(item => {
+const link = "wa.me" + encodeURIComponent(d.msg + item[0]);
+grid.innerHTML += <div class="card"><div><h3>${item[0]}</h3><p>${item[1]}</p></div><a href="${link}" target="_blank" class="c-btn">${d.book}</a></div>;
+});
+}
+changeLang('ar', document.querySelector('.l-btn'));
