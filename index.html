@@ -1,86 +1,3 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Joury Spa & More | Sharm El Sheikh</title>
-<style>
-*{box-sizing:border-box}
-body{font-family:'Segoe UI',Tahoma,sans-serif;margin:0;background:#f8f6f2;color:#2d3436;line-height:1.6}
-nav{background:#1b362d;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:999;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.logo{font-size:1.35em;font-weight:bold;color:#d4af37}
-.nav-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.langs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:20px}
-.l-btn{background:none;border:none;color:#fff;padding:5px 12px;border-radius:15px;cursor:pointer;font-weight:bold;font-size:.85em}
-.l-btn.active{background:#d4af37;color:#1b362d}
-.wa-top{background:#25D366;color:#fff;padding:6px 16px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:.9em}
-header{background:linear-gradient(135deg,#1b362d,#2c5346);color:#fff;padding:65px 20px;text-align:center}
-header h1{margin:0 0 8px;font-size:2.5em;color:#d4af37}
-header h2{margin:0 0 15px;font-size:1.3em;font-weight:normal;color:#e8ecea}
-header p{max-width:650px;margin:0 auto 25px;color:#cbd5d1}
-.btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.btn1{background:#d4af37;color:#1b362d;padding:12px 28px;text-decoration:none;border-radius:25px;font-weight:bold}
-.btn2{border:2px solid #d4af37;color:#fff;padding:10px 24px;text-decoration:none;border-radius:25px;font-weight:bold}
-.wrap{max-width:1100px;margin:40px auto;padding:0 20px}
-.sec-head{text-align:center;margin-bottom:35px}
-.sec-head h2{color:#1b362d;font-size:1.9em;margin-bottom:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:#fff;padding:24px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.05);border-top:4px solid #d4af37;display:flex;flex-direction:column;justify-content:space-between}
-.card h3{color:#1b362d;margin-top:0}
-.card p{color:#555;margin-bottom:18px}
-.c-btn{display:block;text-align:center;background:#f1f5f3;color:#1b362d;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;border:1px solid #1b362d}
-.c-btn:hover{background:#1b362d;color:#fff}
-.info{background:#fff;border-radius:14px;padding:30px 20px;margin-top:50px;box-shadow:0 4px 12px rgba(0,0,0,.05);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;text-align:center}
-.info h3{color:#1b362d;margin-bottom:8px}
-.info p,.info a{color:#555;text-decoration:none;display:block;margin:4px 0}
-footer{background:#132620;color:#b2bec3;text-align:center;padding:20px;margin-top:50px}
-footer span{color:#d4af37;font-weight:bold}
-</style>
-</head>
-<body>
-
-<nav>
-  <div class="logo">Joury Spa & More</div>
-  <div class="nav-right">
-    <div class="langs">
-      <button type="button" class="l-btn active" onclick="changeLang('ar',this)">عربي</button>
-      <button type="button" class="l-btn" onclick="changeLang('en',this)">English</button>
-      <button type="button" class="l-btn" onclick="changeLang('ru',this)">Русский</button>
-    </div>
-    <a id="t-nav" href="https://wa.me" target="_blank" class="wa-top">واتساب</a>
-  </div>
-</nav>
-
-<header>
-  <h1>Joury Spa & More</h1>
-  <h2 id="t-sub"></h2>
-  <p id="t-desc"></p>
-  <div class="btns">
-    <a id="t-b1" href="https://wa.me" target="_blank" class="btn1"></a>
-    <a id="t-b2" href="https://wa.me" target="_blank" class="btn2"></a>
-  </div>
-</header>
-
-<div class="wrap">
-  <div class="sec-head">
-    <h2 id="t-stitle"></h2>
-    <p id="t-ssub"></p>
-  </div>
-  <div class="grid" id="s-grid"></div>
-
-  <div class="info">
-    <div><h3 id="t-lt"></h3><p id="t-lx"></p></div>
-    <div><h3 id="t-ht"></h3><p id="t-hx"></p></div>
-    <div>
-      <h3 id="t-ct"></h3>
-      <a href="https://wa.me" target="_blank">01019252491 (WhatsApp)</a>
-      <a href="https://wa.me" target="_blank">01005362758 (WhatsApp)</a>
-    </div>
-  </div>
-</div>
-
-<footer><p id="t-ft"></p></footer>
-
 <script>
 const DB = {
   ar: {
@@ -161,3 +78,26 @@ function changeLang(lang, btn) {
   document.getElementById('t-nav').innerText = d.nav;
   document.getElementById('t-sub').innerText = d.sub;
   document.getElementById('t-desc').innerText = d.desc;
+  document.getElementById('t-b1').innerText = d.b1;
+  document.getElementById('t-b2').innerText = d.b2;
+  document.getElementById('t-stitle').innerText = d.stitle;
+  document.getElementById('t-ssub').innerText = d.ssub;
+  document.getElementById('t-lt').innerText = d.lt;
+  document.getElementById('t-lx').innerHTML = d.lx;
+  document.getElementById('t-ht').innerText = d.ht;
+  document.getElementById('t-hx').innerHTML = d.hx;
+  document.getElementById('t-ct').innerText = d.ct;
+  document.getElementById('t-ft').innerHTML = d.ft;
+
+  const grid = document.getElementById('s-grid');
+  grid.innerHTML = "";
+  d.list.forEach(item => {
+    const link = "https://wa.me" + encodeURIComponent(d.msg + item[0]);
+    grid.innerHTML += `<div class="card"><div><h3>${item[0]}</h3><p>${item[1]}</p></div><a href="${link}" target="_blank" class="c-btn">${d.book}</a></div>`;
+  });
+}
+
+changeLang('ar', document.querySelector('.l-btn'));
+</script>
+</body>
+</html>
