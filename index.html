@@ -1,103 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joury Spa & More | Sharm El Sheikh</title>
+<style>
+*{box-sizing:border-box}body{font-family:Tahoma,sans-serif;margin:0;background:#f8f6f2;color:#2d3436;line-height:1.6}nav{background:#1b362d;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:99}nav .logo{font-size:1.3em;font-weight:bold;color:#d4af37}.langs{display:flex;gap:5px}.l-btn{background:rgba(255,255,255,.15);border:none;color:#fff;padding:5px 12px;border-radius:15px;cursor:pointer;font-weight:bold}.l-btn.active{background:#d4af37;color:#1b362d}.wa-top{background:#25D366;color:#fff;padding:6px 15px;border-radius:20px;text-decoration:none;font-weight:bold}header{background:#1b362d;color:#fff;padding:55px 20px;text-align:center}header h1{margin:0 0 10px;font-size:2.3em;color:#d4af37}header p{max-width:600px;margin:0 auto 20px;color:#e0e0e0}.btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.btn1{background:#d4af37;color:#1b362d;padding:12px 25px;text-decoration:none;border-radius:25px;font-weight:bold}.btn2{border:2px solid #d4af37;color:#fff;padding:10px 22px;text-decoration:none;border-radius:25px;font-weight:bold}.wrap{max-width:1100px;margin:35px auto;padding:0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,.06);border-top:4px solid #d4af37;display:flex;flex-direction:column;justify-content:space-between}.card h3{color:#1b362d;margin-top:0}.c-btn{display:block;text-align:center;background:#1b362d;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}.info{background:#fff;border-radius:12px;padding:25px;margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:center}.info h3{color:#1b362d}.info a{color:#1b362d;font-weight:bold;text-decoration:none;display:block;margin:5px 0}footer{background:#132620;color:#ccc;text-align:center;padding:18px;margin-top:40px}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Joury Spa & More</div>
+  <div class="langs">
+    <button class="l-btn active" onclick="setL('ar',this)">عربي</button>
+    <button class="l-btn" onclick="setL('en',this)">English</button>
+    <button class="l-btn" onclick="setL('ru',this)">Русский</button>
+  </div>
+  <a id="t-nav" href="https://wa.me" target="_blank" class="wa-top">واتساب</a>
+</nav>
+<header>
+  <h1>Joury Spa & More</h1>
+  <p id="t-sub"></p>
+  <div class="btns">
+    <a id="t-b1" href="https://wa.me" target="_blank" class="btn1"></a>
+    <a id="t-b2" href="https://wa.me" target="_blank" class="btn2"></a>
+  </div>
+</header>
+<div class="wrap">
+  <h2 id="t-st" style="text-align:center;color:#1b362d"></h2>
+  <div class="grid" id="grid"></div>
+  <div class="info">
+    <div><h3 id="t-lt"></h3><p id="t-lx"></p></div>
+    <div><h3 id="t-ht"></h3><p id="t-hx"></p></div>
+    <div><h3 id="t-ct"></h3><a href="https://wa.me">01019252491</a><a href="https://wa.me">01005362758</a></div>
+  </div>
+</div>
+<footer id="t-ft"></footer>
 <script>
-const DB = {
-  ar: {
-    dir:"rtl", nav:"احجز عبر واتساب",
-    sub:"وجهتك المتكاملة للاسترخاء والعناية بالجسم والجمال في شرم الشيخ",
-    desc:"تجربة سبا استثنائية تجمع بين الهدوء، الخبرة، وأفضل تقنيات التدليك والعناية بالبشرة والشعر لتجديد طاقتك.",
-    b1:"احجز جلستك الآن (واتساب 1)", b2:"تواصل معنا (واتساب 2)",
-    stitle:"قائمة خدماتنا المميزة", ssub:"اختر الجلسة المناسبة لك واحجز موعدك بضغطة زر",
-    book:"احجز هذه الجلسة", msg:"مرحباً Joury Spa، أرغب في حجز: ",
-    lt:"📍 موقعنا", lx:"شرم الشيخ - جنينة سيتي (Genena City)<br>فندق جراند هالومي (Grand Halomy Hotel)",
-    ht:"🕒 مواعيد العمل", hx:"طوال أيام الأسبوع<br>من 9:00 صباحاً حتى 10:00 مساءً",
-    ct:"📞 للحجز والاستفسار", ft:"جميع الحقوق محفوظة © 2026 - <span>Joury Spa & More</span> | شرم الشيخ",
-    list:[
-      ["المساج الاسترخائي","جلسات تدليك هادئة بالزيوت العطرية لتصفية الذهن وإراحة عضلات الجسم بالكامل."],
-      ["المساج العلاجي","تدليك عميق يستهدف مناطق الألم والشد العضلي في الرقبة والكتفين والظهر."],
-      ["مساج الأحجار الساخنة","تقنية فاخرة بأحجار البازلت الدافئة لتنشيط الدورة الدموية وتفكيك التشنجات."],
-      ["الحمام المغربي الملكي","تنظيف عميق وتقشير للبشرة بالصابون المغربي الأصيل لنعومة وإشراقة صحية."],
-      ["الحجامة العلاجية والوقائية","جلسات حجامة بأدوات معقمة بالكامل لتنشيط الدورة الدموية وتجديد النشاط."],
-      ["تنظيف البشرة العميق","عناية متكاملة لتنقية المسام وترطيب البشرة لاستعادة نضارتها وحيويتها."],
-      ["العناية بالشعر الكيرلي","جلسات ترطيب وتغذية عميقة وتصفيف احترافي مخصص للشعر الكيرلي."],
-      ["ساونا وجاكوزي وبخار","تجربة استشفاء متكاملة لفتح المسام وتهدئة الأعصاب قبل أو بعد المساج."],
-      ["باقات السبا (VIP)","باقات تجمع بين المساج والحمام المغربي وتنظيف البشرة بأفضل الأسعار."]
-    ]
-  },
-  en: {
-    dir:"ltr", nav:"Book on WhatsApp",
-    sub:"Your Ultimate Destination for Relaxation, Body Care & Beauty in Sharm El Sheikh",
-    desc:"An exceptional spa experience combining tranquility, expertise, and the finest massage, skincare, and hair care.",
-    b1:"Book Now (WhatsApp 1)", b2:"Contact Us (WhatsApp 2)",
-    stitle:"Our Signature Services", ssub:"Choose your preferred treatment and book instantly",
-    book:"Book This Session", msg:"Hello Joury Spa, I would like to book: ",
-    lt:"📍 Our Location", lx:"Sharm El Sheikh - Genena City<br>Grand Halomy Hotel",
-    ht:"🕒 Opening Hours", hx:"Open Daily (7 Days a Week)<br>From 9:00 AM to 10:00 PM",
-    ct:"📞 Booking & Inquiries", ft:"All Rights Reserved © 2026 - <span>Joury Spa & More</span> | Sharm El Sheikh",
-    list:[
-      ["Relaxing Massage","Gentle full-body massage with natural aromatic oils to calm your mind and relax muscles."],
-      ["Therapeutic Massage","Deep tissue massage targeting neck, shoulder, and back tension to relieve pain."],
-      ["Hot Stone Massage","Luxurious therapy using warm basalt stones to boost circulation and ease stiffness."],
-      ["Royal Moroccan Hammam","Deep cleansing and body exfoliation with authentic Moroccan soap for silky glowing skin."],
-      ["Cupping Therapy (Hijama)","Professional cupping with 100% sterile tools to boost circulation and energy."],
-      ["Deep Facial Cleansing","Complete skincare session to purify pores and hydrate skin for a fresh glow."],
-      ["Curly Hair Care & Styling","Specialized deep hydration, nourishment, and styling designed for curly hair."],
-      ["Sauna, Jacuzzi & Steam","Complete hydrotherapy experience to open pores and soothe nerves."],
-      ["VIP Full Spa Packages","Customized packages combining massage, Hammam, and facial care at great value."]
-    ]
-  },
-  ru: {
-    dir:"ltr", nav:"Запись в WhatsApp",
-    sub:"Ваш идеальный центр релаксации, ухода за телом и красоты в Шарм-эль-Шейхе",
-    desc:"Незабываемый спа-отдых: профессиональный массаж, уход за кожей и волосами для полного восстановления сил.",
-    b1:"Записаться (WhatsApp 1)", b2:"Связаться (WhatsApp 2)",
-    stitle:"Наши спа-услуги", ssub:"Выберите подходящую процедуру и забронируйте в один клик",
-    book:"Забронировать сеанс", msg:"Здравствуйте, Joury Spa! Я хочу записаться на: ",
-    lt:"📍 Наш адрес", lx:"Шарм-эль-Шейх - Genena City<br>Отель Grand Halomy Hotel",
-    ht:"🕒 Часы работы", hx:"Ежедневно, без выходных<br>С 9:00 утра до 10:00 вечера",
-    ct:"📞 Бронирование и связь", ft:"Все права защищены © 2026 - <span>Joury Spa & More</span> | Шарм-эль-Шейх",
-    list:[
-      ["Расслабляющий массаж","Мягкий массаж всего тела с натуральными аромамаслами для снятия стресса."],
-      ["Лечебный массаж","Глубокий массаж для снятия боли и зажимов в области шеи, плеч и спины."],
-      ["Массаж горячими камнями","Роскошная процедура с теплыми базальтовыми камнями для снятия спазмов."],
-      ["Королевский марокканский хаммам","Глубокое очищение и пилинг тела с черным мылом для сияющей кожи."],
-      ["Вакуумная терапия (Хиджама)","Профессиональная процедура со стерильными инструментами для тонуса."],
-      ["Глубокая чистка лица","Комплексный уход: очищение пор, увлажнение и свежее сияние кожи."],
-      ["Уход за кудрявыми волосами","Глубокое увлажнение, питание и профессиональная укладка кудрявых волос."],
-      ["Сауна, джакузи и парная","Идеальная водная релаксация для раскрытия пор перед или после массажа."],
-      ["VIP Спа-программы","Комплексные пакеты: массаж, хаммам и уход за лицом по выгодной цене."]
-    ]
-  }
+const D={
+ar:{d:"rtl",nav:"احجز واتساب",sub:"وجهتك المتكاملة للاسترخاء والمساج والعناية بالبشرة والشعر في شرم الشيخ",b1:"احجز الآن (واتساب 1)",b2:"تواصل معنا (واتساب 2)",st:"خدماتنا المميزة",bk:"احجز هذه الجلسة",m:"مرحباً Joury Spa أرغب في حجز: ",lt:"📍 الموقع",lx:"شرم الشيخ - جنينة سيتي - فندق جراند هالومي",ht:"🕒 مواعيد العمل",hx:"يومياً من 9 صباحاً حتى 10 مساءً",ct:"📞 للحجز",ft:"© 2026 Joury Spa & More - Sharm El Sheikh",s:[["المساج الاسترخائي","تدليك هادئ بالزيوت العطرية لتصفية الذهن وإراحة العضلات."],["المساج العلاجي","تدليك عميق للرقبة والكتفين والظهر لتخفيف الشد العضلي."],["مساج الأحجار الساخنة","أحجار البازلت الدافئة لتنشيط الدورة الدموية والاسترخاء."],["الحمام المغربي الملكي","تنظيف وتقشير عميق للبشرة بالصابون المغربي الأصيل."],["الحجامة العلاجية","جلسات حجامة بأدوات معقمة بالكامل لتجديد النشاط."],["تنظيف البشرة العميق","تنقية المسام وترطيب البشرة لاستعادة النضارة."],["العناية بالشعر الكيرلي","ترطيب وتغذية وتصفيف احترافي مخصص للشعر الكيرلي."],["ساونا وجاكوزي وبخار","تجربة استشفاء متكاملة قبل أو بعد جلسات المساج."],["باقات السبا VIP","باقات متكاملة تجمع المساج والحمام المغربي بأفضل سعر."]]},
+en:{d:"ltr",nav:"WhatsApp",sub:"Your Ultimate Destination for Massage, Spa & Beauty in Sharm El Sheikh",b1:"Book Now (WhatsApp 1)",b2:"Contact Us (WhatsApp 2)",st:"Our Services",bk:"Book Session",m:"Hello Joury Spa, I want to book: ",lt:"📍 Location",lx:"Sharm El Sheikh - Genena City - Grand Halomy Hotel",ht:"🕒 Opening Hours",hx:"Daily from 9:00 AM to 10:00 PM",ct:"📞 Booking",ft:"© 2026 Joury Spa & More - Sharm El Sheikh",s:[["Relaxing Massage","Gentle aromatic oil massage to calm your mind and body."],["Therapeutic Massage","Deep tissue massage for neck, shoulder and back pain."],["Hot Stone Massage","Warm basalt stones to boost circulation and relax."],["Royal Moroccan Hammam","Deep body exfoliation with authentic Moroccan soap."],["Cupping Therapy (Hijama)","Professional sterile cupping to boost energy."],["Deep Facial Cleansing","Purifying pores and hydrating skin for a fresh glow."],["Curly Hair Care","Deep hydration and styling designed for curly hair."],["Sauna & Jacuzzi","Complete hydrotherapy before or after your massage."],["VIP Spa Packages","Combined massage, hammam and facial packages."]]},
+ru:{d:"ltr",nav:"WhatsApp",sub:"Ваш центр массажа, спа и красоты в Шарм-эль-Шейхе",b1:"Записаться (WhatsApp 1)",b2:"Связаться (WhatsApp 2)",st:"Наши услуги",bk:"Забронировать",m:"Здравствуйте Joury Spa, хочу записаться на: ",lt:"📍 Адрес",lx:"Шарм-эль-Шейх - Genena City - Grand Halomy Hotel",ht:"🕒 Часы работы",hx:"Ежедневно с 9:00 до 22:00",ct:"📞 Бронирование",ft:"© 2026 Joury Spa & More - Sharm El Sheikh",s:[["Расслабляющий массаж","Мягкий массаж с аромамаслами для снятия стресса."],["Лечебный массаж","Глубокий массаж шеи, плеч и спины от боли."],["Массаж горячими камнями","Теплые базальтовые камни для полного расслабления."],["Марокканский хаммам","Глубокий пилинг тела с натуральным черным мылом."],["Хиджама","Профессиональная процедура со стерильными инструментами."],["Глубокая чистка лица","Очищение пор и увлажнение для сияния кожи."],["Уход за кудрявыми волосами","Увлажнение, питание и укладка кудрявых волос."],["Сауна и джакузи","Водная релаксация до или после массажа."],["VIP Спа-программы","Комплексные пакеты массажа и хаммама."]]}
 };
-
-function changeLang(lang, btn) {
-  const d = DB[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = d.dir;
-  document.querySelectorAll('.l-btn').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-
-  document.getElementById('t-nav').innerText = d.nav;
-  document.getElementById('t-sub').innerText = d.sub;
-  document.getElementById('t-desc').innerText = d.desc;
-  document.getElementById('t-b1').innerText = d.b1;
-  document.getElementById('t-b2').innerText = d.b2;
-  document.getElementById('t-stitle').innerText = d.stitle;
-  document.getElementById('t-ssub').innerText = d.ssub;
-  document.getElementById('t-lt').innerText = d.lt;
-  document.getElementById('t-lx').innerHTML = d.lx;
-  document.getElementById('t-ht').innerText = d.ht;
-  document.getElementById('t-hx').innerHTML = d.hx;
-  document.getElementById('t-ct').innerText = d.ct;
-  document.getElementById('t-ft').innerHTML = d.ft;
-
-  const grid = document.getElementById('s-grid');
-  grid.innerHTML = "";
-  d.list.forEach(item => {
-    const link = "https://wa.me" + encodeURIComponent(d.msg + item[0]);
-    grid.innerHTML += `<div class="card"><div><h3>${item[0]}</h3><p>${item[1]}</p></div><a href="${link}" target="_blank" class="c-btn">${d.book}</a></div>`;
-  });
-}
-
-changeLang('ar', document.querySelector('.l-btn'));
+function setL(l,b){const x=D[l];document.documentElement.lang=l;document.documentElement.dir=x.d;document.querySelectorAll('.l-btn').forEach(e=>e.classList.remove('active'));if(b)b.classList.add('active');document.getElementById('t-nav').innerText=x.nav;document.getElementById('t-sub').innerText=x.sub;document.getElementById('t-b1').innerText=x.b1;document.getElementById('t-b2').innerText=x.b2;document.getElementById('t-st').innerText=x.st;document.getElementById('t-lt').innerText=x.lt;document.getElementById('t-lx').innerText=x.lx;document.getElementById('t-ht').innerText=x.ht;document.getElementById('t-hx').innerText=x.hx;document.getElementById('t-ct').innerText=x.ct;document.getElementById('t-ft').innerText=x.ft;const g=document.getElementById('grid');g.innerHTML="";x.s.forEach(i=>{g.innerHTML+=`<div class="card"><div><h3>${i[0]}</h3><p>${i[1]}</p></div><a href="https://wa.me{encodeURIComponent(x.m+i[0])}" target="_blank" class="c-btn">${x.bk}</a></div>`})}
+setL('ar',document.querySelector('.l-btn'));
 </script>
 </body>
 </html>
