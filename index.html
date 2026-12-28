@@ -5,62 +5,137 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joury Spa & More | Sharm El Sheikh</title>
 <style>
-*{box-sizing:border-box}body{font-family:'Segoe UI',Tahoma,sans-serif;margin:0;background:#fff;color:#2c3e35;line-height:1.7}nav{background:#fff;padding:12px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(0,0,0,.05)}.logo{font-size:1.35em;font-weight:bold;color:#1b362d}.logo span{color:#c59b47}.langs{display:flex;gap:5px;background:#f2f4f3;padding:4px;border-radius:25px}.l-btn{background:none;border:none;color:#2c3e35;padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:.85em}.l-btn.active{background:#4a8b68;color:#fff}.wa-top{background:#4a8b68;color:#fff;padding:8px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:.9em}.pill-btn{display:inline-block;background:linear-gradient(135deg,#529671,#3b7556);color:#fff;padding:12px 32px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:1em;border:none;cursor:pointer}.hero-banner{width:100%;max-height:540px;overflow:hidden;background:#fcfbf9}.hero-banner img{width:100%;height:auto;display:block;object-fit:cover}.sec{padding:55px 20px;max-width:1100px;margin:0 auto}.sec-bg{background:#f7f8f7}.sec-title{text-align:center;font-size:1.85em;color:#1b362d;margin:0 0 35px}.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:35px}.tab{background:#fff;border:1px solid #dce2df;color:#2c3e35;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600}.tab.active,.tab:hover{background:#4a8b68;color:#fff;border-color:#4a8b68}.prog-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px;align-items:center;background:#fff;padding:28px;border-radius:16px;box-shadow:0 5px 25px rgba(0,0,0,.04);border:1px solid #eef1ef}.prog-img{width:100%;height:260px;background:#eef3f0;border-radius:12px;overflow:hidden}.prog-img img{width:100%;height:100%;object-fit:cover}.prog-info h3{font-size:1.55em;color:#1b362d;margin-top:0}.prog-info p{color:#55665e;margin-bottom:22px}.gift-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center}.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}.gal-card{background:#f2f5f3;height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#4a8b68;font-weight:bold;border:1px dashed #b8c9c0}.consult-box{background:#f7f8f7;border-radius:18px;padding:40px 25px;text-align:center;max-width:750px;margin:0 auto}.consult-form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.consult-form input{padding:12px 20px;border-radius:25px;border:1px solid #cbd5d0;width:250px;font-size:1em}footer{background:#fff;border-top:1px solid #eaeaea;padding:30px 20px;text-align:center;color:#55665e}footer a{color:#4a8b68;font-weight:bold;text-decoration:none;margin:0 8px}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,sans-serif;margin:0;background:#fff;color:#2c3e35;line-height:1.7}
+nav{background:#fff;padding:12px 25px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:99;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.nav-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nav-left{display:flex;align-items:center;gap:15px}
+.logo{font-size:1.35em;font-weight:bold;color:#1b362d}
+.logo span{color:#c59b47}
+.langs{display:flex;gap:5px;background:#f2f4f3;padding:4px;border-radius:25px}
+.l-btn{background:none;border:none;color:#2c3e35;padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:.85em}
+.l-btn.active{background:#4a8b68;color:#fff}
+.wa-top{background:#4a8b68;color:#fff;padding:8px 20px;border-radius:25px;text-decoration:none;font-weight:bold;font-size:.9em}
+.menu-btn{background:none;border:none;font-size:1.8em;color:#4a8b68;cursor:pointer;padding:0 5px;line-height:1}
+.side-menu{position:fixed;top:0;left:-280px;width:270px;height:100%;background:#fff;box-shadow:2px 0 15px rgba(0,0,0,.15);z-index:999;padding:25px;transition:.3s;display:flex;flex-direction:column;gap:15px}
+.side-menu.open{left:0}
+.side-menu a{text-decoration:none;color:#1b362d;font-weight:bold;font-size:1.1em;padding:10px;border-bottom:1px solid #f0f0f0}
+.close-btn{align-self:flex-end;background:none;border:none;font-size:1.5em;cursor:pointer;color:#555}
+.pill-btn{display:inline-block;background:linear-gradient(135deg,#529671,#3b7556);color:#fff;padding:12px 32px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:1em;border:none;cursor:pointer}
+.hero-banner{position:relative;width:100%;background:#fcfbf9;border-bottom:2px solid #f0eee9}
+.hero-banner img{width:100%;max-height:560px;display:block;object-fit:cover}
+.hero-overlay{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);text-align:center;width:90%;max-width:700px;background:rgba(255,255,255,0.72);padding:15px 25px;border-radius:16px;backdrop-filter:blur(2px)}
+.hero-overlay h1{margin:0 0 6px;font-size:1.75em;color:#1b362d}
+.hero-overlay p{margin:0;font-size:1.05em;color:#4a5d54;font-weight:600}
+@media(max-width:650px){.hero-overlay{position:static;transform:none;width:100%;border-radius:0;background:#fcfbf9}.hero-overlay h1{font-size:1.35em}}
+.sec{padding:55px 20px;max-width:1100px;margin:0 auto}
+.sec-bg{background:#f7f8f7}
+.sec-title{text-align:center;font-size:1.85em;color:#1b362d;margin:0 0 35px}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:35px}
+.tab{background:#fff;border:1px solid #dce2df;color:#2c3e35;padding:10px 20px;border-radius:6px;cursor:pointer;font-weight:600}
+.tab.active,.tab:hover{background:#4a8b68;color:#fff;border-color:#4a8b68}
+.prog-box{max-width:750px;margin:0 auto;text-align:center;background:#fff;padding:35px 28px;border-radius:16px;box-shadow:0 5px 25px rgba(0,0,0,.05);border:1px solid #eef1ef}
+.prog-box h3{font-size:1.6em;color:#1b362d;margin-top:0}
+.prog-box p{color:#55665e;margin-bottom:24px;font-size:1.05em}
+.gift-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;align-items:center}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.gal-card{background:#f2f5f3;height:200px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#4a8b68;font-weight:bold;border:1px dashed #b8c9c0}
+.consult-box{background:#f7f8f7;border-radius:18px;padding:40px 25px;text-align:center;max-width:750px;margin:0 auto}
+.consult-form{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+.consult-form input{padding:12px 20px;border-radius:25px;border:1px solid #cbd5d0;width:250px;font-size:1em}
+footer{background:#fff;border-top:1px solid #eaeaea;padding:30px 20px;text-align:center;color:#55665e}
+footer a{color:#4a8b68;font-weight:bold;text-decoration:none;margin:0 8px}
 </style>
 </head>
 <body>
+
+<div class="side-menu" id="sideMenu">
+  <button class="close-btn" onclick="toggleMenu()">✕</button>
+  <a href="#programs" onclick="toggleMenu()" id="m-prog"></a>
+  <a href="#gifts" onclick="toggleMenu()" id="m-gift"></a>
+  <a href="#gallery" onclick="toggleMenu()" id="m-gal"></a>
+  <a href="#consult" onclick="toggleMenu()" id="m-cons"></a>
+  <a href="#footer" onclick="toggleMenu()" id="m-loc"></a>
+</div>
+
 <nav>
-  <div class="logo">Joury <span>Spa & More</span></div>
-  <div class="langs">
-    <button class="l-btn active" onclick="setL('ar',this)">عربي</button>
-    <button class="l-btn" onclick="setL('en',this)">English</button>
-    <button class="l-btn" onclick="setL('ru',this)">Русский</button>
+  <div class="nav-right">
+    <div class="langs">
+      <button class="l-btn active" onclick="setL('ar',this)">عربي</button>
+      <button class="l-btn" onclick="setL('en',this)">English</button>
+      <button class="l-btn" onclick="setL('ru',this)">Русский</button>
+    </div>
+    <a id="t-nav" href="https://wa.me" target="_blank" class="wa-top">احجز واتساب</a>
   </div>
-  <a id="t-nav" href="https://wa.me" target="_blank" class="wa-top">واتساب</a>
+  <div class="nav-left">
+    <div class="logo">Joury <span>Spa & More</span></div>
+    <button class="menu-btn" onclick="toggleMenu()" title="Menu">☰</button>
+  </div>
 </nav>
-<div class="hero-banner"><img src="banner.png" alt="Joury Spa & More"></div>
-<div class="sec">
+
+<div class="hero-banner">
+  <img src="banner.png" alt="Joury Spa & More">
+  <div class="hero-overlay">
+    <h1 id="t-h1"></h1>
+    <p id="t-sub"></p>
+  </div>
+</div>
+
+<div class="sec" id="programs">
   <h2 class="sec-title" id="t-pt"></h2>
   <div class="tabs" id="tabs"></div>
   <div class="prog-box">
-    <div class="prog-img"><img src="banner.png" alt="Joury Spa"></div>
-    <div class="prog-info"><h3 id="p-title"></h3><p id="p-desc"></p><a id="p-btn" href="#" target="_blank" class="pill-btn"></a></div>
+    <h3 id="p-title"></h3>
+    <p id="p-desc"></p>
+    <a id="p-btn" href="#" target="_blank" class="pill-btn"></a>
   </div>
 </div>
-<div class="sec-bg">
+
+<div class="sec-bg" id="gifts">
   <div class="sec gift-box">
-    <div><h2 style="color:#1b362d;margin-top:0" id="t-gt"></h2><p style="color:#55665e;margin-bottom:22px" id="t-gd"></p><a id="t-gb" href="https://wa.me" target="_blank" class="pill-btn"></a></div>
+    <div>
+      <h2 style="color:#1b362d;margin-top:0" id="t-gt"></h2>
+      <p style="color:#55665e;margin-bottom:22px" id="t-gd"></p>
+      <a id="t-gb" href="https://wa.me" target="_blank" class="pill-btn"></a>
+    </div>
     <div class="gal-card" style="height:220px;background:#fff" id="t-gimg"></div>
   </div>
 </div>
-<div class="sec">
+
+<div class="sec" id="gallery">
   <h2 class="sec-title" id="t-vt"></h2>
   <div class="gallery-grid" id="gal"></div>
 </div>
-<div class="sec">
+
+<div class="sec" id="consult">
   <div class="consult-box">
     <h2 style="color:#1b362d;margin-top:0" id="t-ct"></h2>
     <p style="color:#55665e" id="t-cd"></p>
-    <div class="consult-form"><input type="text" id="u-phone" placeholder="010xxxxxxxx"><button class="pill-btn" onclick="sendConsult()" id="t-cb"></button></div>
+    <div class="consult-form">
+      <input type="text" id="u-phone" placeholder="010xxxxxxxx">
+      <button class="pill-btn" onclick="sendConsult()" id="t-cb"></button>
+    </div>
   </div>
 </div>
-<footer>
+
+<footer id="footer">
   <div class="logo" style="margin-bottom:8px">Joury <span>Spa & More</span></div>
-  <p id="t-loc"></p><p id="t-hrs"></p>
+  <p id="t-loc"></p>
+  <p id="t-hrs"></p>
   <p><a href="https://wa.me" target="_blank">01019252491</a> | <a href="https://wa.me" target="_blank">01005362758</a></p>
 </footer>
 <script>
 let curL='ar',curIdx=0;
 const D={
-ar:{d:"rtl",nav:"احجز واتساب",pt:"نختار لك البرنامج المناسب لحالتك وصحتك",bk:"احجز هذا البرنامج",m:"مرحباً Joury Spa أرغب في حجز: ",gt:"أسعد أحبابك بقسيمة هدية من سبا جوري",gd:"هدية مثالية للاسترخاء وتجديد الطاقة في أي مناسبة خاصة.",gb:"اطلب قسيمة هدية",gimg:"🎁 قسائم هدايا VIP",vt:"شاهد المركز من الداخل",gal:["غرفة المساج الاسترخائي","قسم الحمام المغربي","الساونا والجاكوزي","ركن العناية بالبشرة والشعر"],ct:"احصل على استشارة مجانية من أخصائي المساج",cd:"اترك رقمك وسنتواصل معك فوراً لترشيح الجلسة الأنسب لك",cb:"اطلب استشارة مجانية",loc:"📍 شرم الشيخ - جنينة سيتي - فندق جراند هالومي",hrs:"🕒 طوال أيام الأسبوع من 9 صباحاً حتى 10 مساءً",s:[["المساج الاسترخائي","جلسات تدليك هادئة بالزيوت العطرية لتصفية الذهن وإراحة العضلات."],["المساج العلاجي","تدليك عميق للرقبة والكتفين والظهر لتخفيف الشد العضلي والآلام."],["مساج الأحجار الساخنة","أحجار البازلت الدافئة لتنشيط الدورة الدموية وتفكيك التشنجات."],["الحمام المغربي الملكي","تنظيف وتقشير عميق للبشرة بالصابون المغربي الأصيل لنعومة فائقة."],["الحجامة العلاجية","جلسات حجامة بأدوات معقمة بالكامل لتجديد النشاط وتنشيط الدورة الدموية."],["تنظيف البشرة العميق","تنقية المسام وترطيب البشرة لاستعادة نضارتها وحيويتها."],["العناية بالشعر الكيرلي","ترطيب وتغذية عميقة وتصفيف احترافي مخصص للشعر الكيرلي."],["ساونا وجاكوزي وبخار","تجربة استشفاء متكاملة لفتح المسام قبل أو بعد جلسات المساج."]]},
-en:{d:"ltr",nav:"WhatsApp",pt:"We Tailor the Ideal Program for Your Lifestyle & Health",bk:"Book This Program",m:"Hello Joury Spa, I want to book: ",gt:"Delight Your Loved Ones with a Spa Gift Certificate",gd:"The perfect gift of relaxation and renewal for any special occasion.",gb:"Order Gift Certificate",gimg:"🎁 VIP Gift Vouchers",vt:"Take a Look Inside Our Spa",gal:["Relaxing Massage Room","Moroccan Hammam Suite","Sauna & Jacuzzi","Skincare & Curly Hair Lounge"],ct:"Get a Free Consultation with Our Massage Specialist",cd:"Leave your number and we will contact you to recommend the best session",cb:"Request Consultation",loc:"📍 Sharm El Sheikh - Genena City - Grand Halomy Hotel",hrs:"🕒 Open Daily from 9:00 AM to 10:00 PM",s:[["Relaxing Massage","Gentle aromatic oil massage to calm your mind and relax muscles."],["Therapeutic Massage","Deep tissue massage for neck, shoulder and back pain relief."],["Hot Stone Massage","Warm basalt stones to boost circulation and ease stiffness."],["Royal Moroccan Hammam","Deep body exfoliation with authentic Moroccan soap for glowing skin."],["Cupping Therapy (Hijama)","Professional sterile cupping to boost energy and circulation."],["Deep Facial Cleansing","Purifying pores and hydrating skin for a fresh radiant glow."],["Curly Hair Care","Deep hydration, nourishment and styling designed for curly hair."],["Sauna & Jacuzzi","Complete hydrotherapy before or after your massage."]]},
-ru:{d:"ltr",nav:"WhatsApp",pt:"Мы подберем программу индивидуально под ваше состояние",bk:"Записаться на программу",m:"Здравствуйте Joury Spa, хочу записаться на: ",gt:"Порадуйте близких подарочным сертификатом в наш СПА",gd:"Идеальный подарок для отдыха и восстановления сил на любой праздник.",gb:"Заказать сертификат",gimg:"🎁 Подарочные сертификаты",vt:"Посмотрите салон изнутри",gal:["Массажный кабинет","Марокканский хаммам","Сауна и джакузи","Зона ухода за лицом и волосами"],ct:"Бесплатная консультация массажиста",cd:"Оставьте ваш номер, и мы подберем идеальную программу для вас",cb:"Получить консультацию",loc:"📍 Шарм-эль-Шейх - Genena City - Grand Halomy Hotel",hrs:"🕒 Ежедневно с 9:00 до 22:00",s:[["Расслабляющий массаж","Мягкий массаж с аромамаслами для снятия стресса и напряжения."],["Лечебный массаж","Глубокий массаж шеи, плеч и спины для снятия боли."],["Массаж горячими камнями","Теплые базальтовые камни для полного расслабления мышц."],["Марокканский хаммам","Глубокий пилинг тела с натуральным черным мылом."],["Хиджама","Профессиональная процедура со стерильными инструментами."],["Глубокая чистка лица","Очищение пор и увлажнение для сияния кожи."],["Уход за кудрявыми волосами","Глубокое увлажнение, питание и укладка кудрявых волос."],["Сауна и джакузи","Водная релаксация до или после массажа."]]}
+ar:{d:"rtl",nav:"احجز واتساب",h1:"استعد توازن جسدك وصفاء ذهنك في عالم من الهدوء والعلاج",sub:"تجربة استشفاء متكاملة بأيدي نخبة من الأخصائيين",mp:"البرامج والخدمات",mg:"قسائم الهدايا",mv:"شاهد المركز",mc:"استشارة مجانية",ml:"الموقع والمواعيد",pt:"نختار لك البرنامج المناسب لحالتك وصحتك",bk:"احجز هذا البرنامج",m:"مرحباً Joury Spa أرغب في حجز: ",gt:"أسعد أحبابك بقسيمة هدية من سبا جوري",gd:"هدية مثالية للاسترخاء وتجديد الطاقة في أي مناسبة خاصة.",gb:"اطلب قسيمة هدية",gimg:"🎁 قسائم هدايا VIP",vt:"شاهد المركز من الداخل",gal:["غرفة المساج الاسترخائي","قسم الحمام المغربي","الساونا والجاكوزي","ركن العناية بالبشرة والشعر"],ct:"احصل على استشارة مجانية من أخصائي المساج",cd:"اترك رقمك وسنتواصل معك فوراً لترشيح الجلسة الأنسب لك",cb:"اطلب استشارة مجانية",loc:"📍 شرم الشيخ - جنينة سيتي - فندق جراند هالومي",hrs:"🕒 طوال أيام الأسبوع من 9 صباحاً حتى 10 مساءً",s:[["المساج الاسترخائي","جلسات تدليك هادئة بالزيوت العطرية لتصفية الذهن وإراحة العضلات."],["المساج العلاجي","تدليك عميق للرقبة والكتفين والظهر لتخفيف الشد العضلي والآلام."],["مساج الأحجار الساخنة","أحجار البازلت الدافئة لتنشيط الدورة الدموية وتفكيك التشنجات."],["الحمام المغربي الملكي","تنظيف وتقشير عميق للبشرة بالصابون المغربي الأصيل لنعومة فائقة."],["الحجامة العلاجية","جلسات حجامة بأدوات معقمة بالكامل لتجديد النشاط وتنشيط الدورة الدموية."],["تنظيف البشرة العميق","تنقية المسام وترطيب البشرة لاستعادة نضارتها وحيويتها."],["العناية بالشعر الكيرلي","ترطيب وتغذية عميقة وتصفيف احترافي مخصص للشعر الكيرلي."],["ساونا وجاكوزي وبخار","تجربة استشفاء متكاملة لفتح المسام قبل أو بعد جلسات المساج."]]},
+en:{d:"ltr",nav:"WhatsApp",h1:"Restore Your Body Balance & Mind Clarity in a World of Calm",sub:"Complete healing experience by top specialists",mp:"Programs & Services",mg:"Gift Vouchers",mv:"Inside Our Spa",mc:"Free Consultation",ml:"Location & Hours",pt:"We Tailor the Ideal Program for Your Lifestyle & Health",bk:"Book This Program",m:"Hello Joury Spa, I want to book: ",gt:"Delight Your Loved Ones with a Spa Gift Certificate",gd:"The perfect gift of relaxation and renewal for any special occasion.",gb:"Order Gift Certificate",gimg:"🎁 VIP Gift Vouchers",vt:"Take a Look Inside Our Spa",gal:["Relaxing Massage Room","Moroccan Hammam Suite","Sauna & Jacuzzi","Skincare & Curly Hair Lounge"],ct:"Get a Free Consultation with Our Massage Specialist",cd:"Leave your number and we will contact you to recommend the best session",cb:"Request Consultation",loc:"📍 Sharm El Sheikh - Genena City - Grand Halomy Hotel",hrs:"🕒 Open Daily from 9:00 AM to 10:00 PM",s:[["Relaxing Massage","Gentle aromatic oil massage to calm your mind and relax muscles."],["Therapeutic Massage","Deep tissue massage for neck, shoulder and back pain relief."],["Hot Stone Massage","Warm basalt stones to boost circulation and ease stiffness."],["Royal Moroccan Hammam","Deep body exfoliation with authentic Moroccan soap for glowing skin."],["Cupping Therapy (Hijama)","Professional sterile cupping to boost energy and circulation."],["Deep Facial Cleansing","Purifying pores and hydrating skin for a fresh radiant glow."],["Curly Hair Care","Deep hydration, nourishment and styling designed for curly hair."],["Sauna & Jacuzzi","Complete hydrotherapy before or after your massage."]]},
+ru:{d:"ltr",nav:"WhatsApp",h1:"Восстановите баланс тела и ясность ума в мире спокойствия",sub:"Комплексное оздоровление от лучших специалистов",mp:"Программы и услуги",mg:"Сертификаты",mv:"Наш салон",mc:"Консультация",ml:"Адрес и часы работы",pt:"Мы подберем программу индивидуально под ваше состояние",bk:"Записаться на программу",m:"Здравствуйте Joury Spa, хочу записаться на: ",gt:"Порадуйте близких подарочным сертификатом в наш СПА",gd:"Идеальный подарок для отдыха и восстановления сил на любой праздник.",gb:"Заказать сертификат",gimg:"🎁 Подарочные сертификаты",vt:"Посмотрите салон изнутри",gal:["Массажный кабинет","Марокканский хаммам","Сауна и джакузи","Зона ухода за лицом и волосами"],ct:"Бесплатная консультация массажиста",cd:"Оставьте ваш номер, и мы подберем идеальную программу для вас",cb:"Получить консультацию",loc:"📍 Шарм-эль-Шейх - Genena City - Grand Halomy Hotel",hrs:"🕒 Ежедневно с 9:00 до 22:00",s:[["Расслабляющий массаж","Мягкий массаж с аромамаслами для снятия стресса и напряжения."],["Лечебный массаж","Глубокий массаж шеи, плеч и спины для снятия боли."],["Массаж горячими камнями","Теплые базальтовые камни для полного расслабления мышц."],["Марокканский хаммам","Глубокий пилинг тела с натуральным черным мылом."],["Хиджама","Профессиональная процедура со стерильными инструментами."],["Глубокая чистка лица","Очищение пор и увлажнение для сияния кожи."],["Уход за кудрявыми волосами","Глубокое увлажнение, питание и укладка кудрявых волос."],["Сауна и джакузи","Водная релаксация до или после массажа."]]}
 };
-function setL(l,b){curL=l;const x=D[l];document.documentElement.lang=l;document.documentElement.dir=x.d;document.querySelectorAll('.l-btn').forEach(e=>e.classList.remove('active'));if(b)b.classList.add('active');document.getElementById('t-nav').innerText=x.nav;document.getElementById('t-pt').innerText=x.pt;document.getElementById('t-gt').innerText=x.gt;document.getElementById('t-gd').innerText=x.gd;document.getElementById('t-gb').innerText=x.gb;document.getElementById('t-gimg').innerText=x.gimg;document.getElementById('t-vt').innerText=x.vt;document.getElementById('t-ct').innerText=x.ct;document.getElementById('t-cd').innerText=x.cd;document.getElementById('t-cb').innerText=x.cb;document.getElementById('t-loc').innerText=x.loc;document.getElementById('t-hrs').innerText=x.hrs;const tb=document.getElementById('tabs');tb.innerHTML="";x.s.forEach((s,i)=>{tb.innerHTML+='<button class="tab '+(i===curIdx?'active':'')+'" onclick="selTab('+i+')">'+s[0]+'</button>'});const gl=document.getElementById('gal');gl.innerHTML="";x.gal.forEach(g=>{gl.innerHTML+='<div class="gal-card">'+g+'</div>'});selTab(curIdx)}
+function toggleMenu(){document.getElementById('sideMenu').classList.toggle('open')}
+function setL(l,b){curL=l;const x=D[l];document.documentElement.lang=l;document.documentElement.dir=x.d;document.querySelectorAll('.l-btn').forEach(e=>e.classList.remove('active'));if(b)b.classList.add('active');document.getElementById('t-nav').innerText=x.nav;document.getElementById('t-h1').innerText=x.h1;document.getElementById('t-sub').innerText=x.sub;document.getElementById('m-prog').innerText=x.mp;document.getElementById('m-gift').innerText=x.mg;document.getElementById('m-gal').innerText=x.mv;document.getElementById('m-cons').innerText=x.mc;document.getElementById('m-loc').innerText=x.ml;document.getElementById('t-pt').innerText=x.pt;document.getElementById('t-gt').innerText=x.gt;document.getElementById('t-gd').innerText=x.gd;document.getElementById('t-gb').innerText=x.gb;document.getElementById('t-gimg').innerText=x.gimg;document.getElementById('t-vt').innerText=x.vt;document.getElementById('t-ct').innerText=x.ct;document.getElementById('t-cd').innerText=x.cd;document.getElementById('t-cb').innerText=x.cb;document.getElementById('t-loc').innerText=x.loc;document.getElementById('t-hrs').innerText=x.hrs;const tb=document.getElementById('tabs');tb.innerHTML="";x.s.forEach((s,i)=>{tb.innerHTML+='<button class="tab '+(i===curIdx?'active':'')+'" onclick="selTab('+i+')">'+s[0]+'</button>'});const gl=document.getElementById('gal');gl.innerHTML="";x.gal.forEach(g=>{gl.innerHTML+='<div class="gal-card">'+g+'</div>'});selTab(curIdx)}
 function selTab(i){curIdx=i;document.querySelectorAll('.tab').forEach((t,idx)=>t.classList.toggle('active',idx===i));const x=D[curL],item=x.s[i];document.getElementById('p-title').innerText=item[0];document.getElementById('p-desc').innerText=item[1];const b=document.getElementById('p-btn');b.innerText=x.bk;b.href="https://wa.me"+encodeURIComponent(x.m+item[0])}
 function sendConsult(){const p=document.getElementById('u-phone').value;window.open("https://wa.me"+encodeURIComponent("استشارة مجانية - رقم العميل: "+p),"_blank")}
 setL('ar',document.querySelector('.l-btn'));
 </script>
 </body>
 </html>
-
